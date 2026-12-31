@@ -26,7 +26,7 @@
   var w = 0, h = 0, dpr = 1, parts = [], raf = 0, last = 0, nextBurst = 0;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = 1;
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = Math.round(w * dpr);
@@ -34,8 +34,11 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  var MAX_PARTS = 500;
+
   function burst(x, y, big) {
-    var n = big ? 80 : 45;
+    if (parts.length > MAX_PARTS) return;
+    var n = big ? 45 : 26;
     var main = COLORS[Math.floor(Math.random() * COLORS.length)];
     var mixed = Math.random() < 0.4;
     for (var i = 0; i < n; i++) {
@@ -56,9 +59,9 @@
     var dt = Math.min((now - (last || now)) / 1000, 0.05);
     last = now;
 
-    if (enabled && now >= nextBurst) {
+    if (enabled && now >= nextBurst && parts.length < MAX_PARTS) {
       burst(w * (0.15 + Math.random() * 0.7), h * (0.1 + Math.random() * 0.4), Math.random() < 0.5);
-      nextBurst = now + 900 + Math.random() * 1400;
+      nextBurst = now + 1300 + Math.random() * 1600;
     }
 
     ctx.clearRect(0, 0, w, h);
@@ -72,15 +75,10 @@
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       ctx.globalAlpha = 1 - p.life / p.max;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, 6.2832);
       ctx.fillStyle = p.c;
-      ctx.shadowColor = p.c;
-      ctx.shadowBlur = 8;
-      ctx.fill();
+      ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
     }
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
     ctx.globalCompositeOperation = "source-over";
   }
 
