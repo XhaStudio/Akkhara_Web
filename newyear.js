@@ -59,6 +59,7 @@
     var dt = Math.min((now - (last || now)) / 1000, 0.05);
     last = now;
 
+    if (!enabled && parts.length === 0) { stop(true); return; }
     if (enabled && now >= nextBurst && parts.length < MAX_PARTS) {
       burst(w * (0.15 + Math.random() * 0.7), h * (0.1 + Math.random() * 0.4), Math.random() < 0.5);
       nextBurst = now + 1300 + Math.random() * 1600;
@@ -83,6 +84,7 @@
   }
 
   function start() {
+    canvas.style.display = "block";
     if (raf) return;
     last = 0;
     nextBurst = performance.now() + 600;
@@ -99,8 +101,7 @@
   function render() {
     btn.setAttribute("aria-pressed", String(enabled));
     btn.textContent = enabled ? "✨ Fireworks: on" : "✨ Fireworks: off";
-    canvas.style.display = enabled ? "block" : "none";
-    if (enabled) start(); else stop(true);
+    if (enabled) start();
   }
 
   btn.addEventListener("click", function () {
@@ -112,6 +113,14 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stop(false);
     else if (enabled) start();
+  });
+
+  // Click effect: a small gold burst where the visitor clicks
+  document.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    if (parts.length > MAX_PARTS) return;
+    burst(e.clientX, e.clientY, false);
+    start();
   });
 
   window.addEventListener("resize", resize);
