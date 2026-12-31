@@ -123,6 +123,23 @@
     start();
   });
 
+  // Cursor trail: a few tiny gold sparks, throttled so it stays light
+  var lastTrail = 0;
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    var t = performance.now();
+    if (t - lastTrail < 45 || parts.length > MAX_PARTS) return;
+    lastTrail = t;
+    parts.push({
+      x: e.clientX, y: e.clientY,
+      vx: (Math.random() - 0.5) * 16, vy: (Math.random() - 0.5) * 16 + 10,
+      life: 0, max: 0.45 + Math.random() * 0.25,
+      r: 1 + Math.random() * 0.8,
+      c: Math.random() < 0.7 ? "#ffd700" : "#fff4c7"
+    });
+    start();
+  });
+
   window.addEventListener("resize", resize);
   resize();
   render();
