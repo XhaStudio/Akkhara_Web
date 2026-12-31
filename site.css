@@ -72,11 +72,28 @@
 
 /* New Year 2027: gold accents, midnight-indigo dark mode */
 body.newyear-active {
-  --link-color: #7a5312;
-  --link-hover: #4f3409;
-  --blockquote-border: #d4a23f;
-  --sidebar-active-bg: #f7edd2;
-  --sidebar-active-fg: #6b4a0c;
+  color-scheme: dark;
+  --bg-body: #000000;
+  --text-color: #e9e4d4;
+  --heading-color: #fff4c7;
+  --border-color: #26223f;
+  --border-subtle: #1a1730;
+  --code-bg: #111018;
+  --code-border: #26223f;
+  --muted-color: #a8a4b8;
+  --sidebar-bg: #05050a;
+  --sidebar-fg: #d6d2c4;
+  --sidebar-border: #1a1730;
+  --sidebar-active-bg: #2a2446;
+  --sidebar-active-fg: #ffd700;
+  --topbar-bg: rgb(0 0 0 / 88%);
+  --topbar-border: rgb(38 34 63 / 80%);
+  --link-color: #f2d589;
+  --link-hover: #fff1c2;
+  --blockquote-border: #e9bd5f;
+}
+body.newyear-active {
+  background: var(--bg-body);
 }
 [data-theme="dark"] body.newyear-active {
   --bg-body: #0d0b21;
