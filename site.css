@@ -454,6 +454,23 @@ article > .release-timer {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Gold star cursor ---------- */
+body.newyear-active,
+body.newyear-active * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.9 7.1L22 9l-5.5 4.8L18.2 21 12 17.3 5.8 21l1.7-7.2L2 9l7.1-.9z' fill='%23ffd700' stroke='%230d0b21' stroke-width='1'/%3E%3C/svg%3E") 12 12, auto;
+}
+body.newyear-active a,
+body.newyear-active button,
+body.newyear-active [role="button"],
+body.newyear-active summary,
+body.newyear-active label {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.9 7.1L22 9l-5.5 4.8L18.2 21 12 17.3 5.8 21l1.7-7.2L2 9l7.1-.9z' fill='%23ffd700' stroke='%230d0b21' stroke-width='1'/%3E%3C/svg%3E") 12 12, pointer;
+}
+body.newyear-active input,
+body.newyear-active textarea {
+  cursor: text;
+}
+
 /* ---------- Fireworks ---------- */
 #fx-canvas {
   position: fixed;
