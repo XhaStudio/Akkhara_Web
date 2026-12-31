@@ -1,6 +1,6 @@
 /* ==========================================================================
    Akkhara docs — "Midwinter" theme
-   Snow-day light mode / midnight-pine dark mode, Christmas accents until 1/1/2027
+   New Year 2027 theme: champagne light mode / midnight-indigo dark mode, gold accents
    ========================================================================== */
 
 :root {
@@ -70,15 +70,27 @@
   --hover-bg: rgb(190 235 240 / 8%);
 }
 
-/* Christmas season: warm the accents, keep the light/dark toggle working */
-body.christmas-active {
-  --link-color: #17735a;
-  --blockquote-border: #c8403d;
+/* New Year 2027: gold accents, midnight-indigo dark mode */
+body.newyear-active {
+  --link-color: #7a5312;
+  --link-hover: #4f3409;
+  --blockquote-border: #d4a23f;
+  --sidebar-active-bg: #f7edd2;
+  --sidebar-active-fg: #6b4a0c;
 }
-[data-theme="dark"] body.christmas-active {
-  --link-color: #7fd6b5;
-  --sidebar-active-fg: #f2d589;
+[data-theme="dark"] body.newyear-active {
+  --bg-body: #0d0b21;
+  --sidebar-bg: #120f2c;
+  --sidebar-border: #2a2550;
+  --border-color: #2e2a58;
+  --border-subtle: #242046;
+  --topbar-bg: rgb(13 11 33 / 84%);
+  --topbar-border: rgb(46 42 88 / 80%);
+  --link-color: #f2d589;
+  --link-hover: #fff1c2;
   --blockquote-border: #e9bd5f;
+  --sidebar-active-bg: #2a2446;
+  --sidebar-active-fg: #ffd700;
 }
 
 html {
@@ -100,21 +112,22 @@ body {
     var(--bg-body);
 }
 
-/* Candy-cane stripe along the very top */
-body.christmas-active::before {
+/* Gold-to-jewel shimmer along the very top */
+body.newyear-active::before {
   content: "";
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 3px;
   z-index: 10001;
-  background: repeating-linear-gradient(
-    -45deg,
-    #c8403d 0 10px,
-    #f7f2e3 10px 20px
-  );
+  background: linear-gradient(90deg, #b8860b, #ffd700, #ff5c8a, #5cd6ff, #ffd700, #b8860b);
+  background-size: 200% 100%;
+  animation: ny-shimmer 6s linear infinite;
   pointer-events: none;
+}
+@keyframes ny-shimmer {
+  to { background-position: -200% 0; }
 }
 
 /* ---------- Sidebar ---------- */
@@ -424,8 +437,8 @@ article > .release-timer {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Snow ---------- */
-#snow-canvas {
+/* ---------- Fireworks ---------- */
+#fx-canvas {
   position: fixed;
   inset: 0;
   z-index: 9990;
@@ -433,7 +446,7 @@ article > .release-timer {
   height: 100%;
   pointer-events: none;
 }
-.snow-toggle {
+.fx-toggle {
   position: fixed;
   left: 14px;
   bottom: 48px;
@@ -442,50 +455,59 @@ article > .release-timer {
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.8rem;
-  border: 1px solid rgb(233 189 95 / 40%);
+  border: 1px solid rgb(255 215 0 / 45%);
   border-radius: 999px;
-  background: rgb(11 28 34 / 88%);
-  color: #f7f2e3;
+  background: rgb(13 11 33 / 88%);
+  color: #fff4c7;
   font-family: var(--font-heading);
   font-size: 0.78rem;
   line-height: 1.6;
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
-.snow-toggle:hover { background: #12303a; }
-.snow-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.snow-toggle[aria-pressed="false"] { opacity: 0.7; }
+.fx-toggle:hover { background: #1d1846; }
+.fx-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fx-toggle[aria-pressed="false"] { opacity: 0.7; }
 
-/* ---------- Christmas characters: tucked in the bottom-right corner ---------- */
-.christmas-decorations { display: none; }
-body.christmas-active .christmas-decorations {
+/* ---------- 2027 badge: a gold medallion in the bottom-right corner ---------- */
+.ny-badge { display: none; }
+body.newyear-active .ny-badge {
   position: fixed;
   right: 18px;
   bottom: 36px;
   z-index: 3;
-  display: none;
-  align-items: flex-end;
-  gap: 2px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
+  color: #1a1030;
+  font-family: var(--font-heading);
+  background: radial-gradient(circle at 35% 30%, #fff4c7, #e9bd5f 48%, #a8771f 100%);
+  box-shadow: 0 0 0 5px rgb(233 189 95 / 22%), 0 0 42px rgb(255 215 0 / 50%);
+  animation: ny-glow 3.2s ease-in-out infinite;
 }
-.christmas-decorations .deco {
-  position: static;
-  width: auto;
-  height: 74px;
-  opacity: 1;
-  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 35%));
-  animation: deco-bob 5s ease-in-out infinite;
+.ny-badge .ny-year {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
 }
-.christmas-decorations .tree { height: 96px; animation-delay: 0.7s; }
-.christmas-decorations .santa { height: 92px; animation-delay: 0s; }
-.christmas-decorations .snowman { height: 84px; animation-delay: 1.4s; }
-.christmas-decorations .gift { height: 52px; animation-delay: 2.1s; }
-@media (min-width: 1180px) {
-  body.christmas-active .christmas-decorations { display: flex; }
+.ny-badge .ny-label {
+  margin-top: 0.3rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
-@keyframes deco-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+@media (max-width: 1179px) {
+  body.newyear-active .ny-badge { display: none; }
+}
+@keyframes ny-glow {
+  0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 5px rgb(233 189 95 / 22%), 0 0 36px rgb(255 215 0 / 40%); }
+  50% { transform: scale(1.05) rotate(4deg); box-shadow: 0 0 0 7px rgb(233 189 95 / 30%), 0 0 56px rgb(255 215 0 / 70%); }
 }
 
 body.hny-active {
@@ -691,9 +713,9 @@ pre { padding: 1rem 1.1rem; }
   .welcome-hero::after { right: -1.5em; opacity: 0.7; }
   .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-button { width: 100%; }
-  .snow-toggle { bottom: 44px; left: auto; right: 10px; }
+  .fx-toggle { bottom: 44px; left: auto; right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .christmas-decorations .deco { animation: none; }
+  .ny-badge { animation: none; }
 }

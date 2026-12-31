@@ -683,7 +683,7 @@
     </style>
     <link rel="stylesheet" href="site.css" />
   </head>
-  <body class="christmas-active">
+  <body class="newyear-active">
     <div class="app-layout">
       <!-- Backdrop for mobile drawer -->
       <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
@@ -1310,13 +1310,8 @@
       })();
     </script>
 
-    <!-- Christmas decorations (shown until 1/1/2027) -->
-    <div class="christmas-decorations" aria-hidden="true">
-      <img class="deco santa" src="images/santa.png" alt="" />
-      <img class="deco tree" src="images/tree.png" alt="" />
-      <img class="deco gift" src="images/present.png" alt="" />
-      <img class="deco snowman" src="images/snowman.png" alt="" />
-    </div>
+    <!-- New Year 2027 badge (wide screens) -->
+    <div class="ny-badge" aria-hidden="true"><span class="ny-year">2027</span><span class="ny-label">Happy New Year</span></div>
 
     <!-- Happy New Year celebration (shown when timer reaches 1/1/2027) -->
     <div id="hny-celebration" hidden>
@@ -1324,6 +1319,6 @@
       <div class="hny-title">Happy New Year 2027!</div>
     </div>
     <script src="celebration.js"></script>
-    <script src="snow.js"></script>
+    <script src="newyear.js"></script>
   </body>
 </html>

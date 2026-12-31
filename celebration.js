@@ -4,7 +4,6 @@
 
   function activate() {
     if (body.classList.contains("hny-active")) return;
-    body.classList.remove("christmas-active");
     body.classList.add("hny-active");
 
     const cel = document.getElementById("hny-celebration");
